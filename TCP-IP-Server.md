@@ -8,7 +8,7 @@ The station inherits from the class ```threading.Thread ``` and runs in a separt
 The IP Address and the Port and fixed and not assigned through **DCHP**. The Adress was chosen in accordance to the clients so that they are all (server and clients) in the same network. The Adress was defined then as follows:
 
 * IP Address: @10.100.25.121@
-* Port: @2113@
+* Port: 2113
 
 And repeat
 

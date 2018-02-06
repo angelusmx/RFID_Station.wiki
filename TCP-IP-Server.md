@@ -2,38 +2,13 @@
 The TCP/IP Server connects with the two clients on the field (The RFID Transponder and the 2D Scanner). The implementation is made in the class **ThreadedServer**. The implementation of the class is then responsible for the creation of the two other objects (the clients) once they have connected to the server. The two clients are then declared as members of the class **ThreadedServer**. The purpose behind this idea is to be able to access the clients as objects once instanciated in the ThreadedServer class.
 
 # Implementation
+The station inherits from the class ```threading.Thread ``` and runs in a separte thread. The created objects (the clients) are then instantiated and started in an own thread. This was done with the purpose of not blocking the thread with the `listen`command from the TCP/IP Server. The Server listens for connections, connects to clients, instanciate them and then continues searching for further connections. To restrict the clients the maximum number of possible connections was set to be two.
 
+### Parameters
+The IP Address and the Port and fixed and not assigned through **DCHP**. The Adress was chosen in accordance to the clients so that they are all (server and clients) in the same network. The Adress was defined then as follows:
 
-
-
-
-# RFID Writing Station for HF Labels
-
-The application transports the information printed on a 2D Datamatrix into a HF-RFID Transponder, the datamatrix and the transponder constitute a single unit (a label). The labels are delivered in a roll, there are 3 different formats, the station can be mechanically adjusted to accomodate the three diferent formats. The formats are for the software irrelevant.
-## Getting Started
-
-These instructions will get you a copy of the project up and running on your local machine for development and testing purposes. See deployment for notes on how to deploy the project on a live system.
-
-### Prerequisites
-
-The application requires the following libraries to run
-
-```
-PyQt4
-Queue
-socket
-threading
-```
-
-### Installing
-
-A step by step series of examples that tell you have to get a development env running
-
-Say what the step will be
-
-```
-Give the example
-```
+* IP Address: @10.100.25.121@
+* Port: @2113@
 
 And repeat
 
